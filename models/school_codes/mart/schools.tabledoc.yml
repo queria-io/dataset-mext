@@ -1,12 +1,22 @@
 $schema: https://tabledoc.queria.io/schemas/table/v1.json
-title: 学校コード一覧
-description: |-
-  文部科学省の学校コード一覧です。1 行が 1 学校コードで、廃止した学校も含みます。
+title:
+  ja: 学校コード一覧
+  en: School codes
+description:
+  ja: |-
+    文部科学省の学校コード一覧です。1 行が 1 つの学校コードで、廃止した学校も含みます。
 
-  - 学校コードは 13 桁で、学校種（2 桁）・都道府県番号（2 桁）・設置区分（1 桁）・学校番号（7 桁）・検査数字（1 桁）からなります
-  - 一度設定した学校コードは変えず、廃止しても他の学校に使いません。学校種・都道府県・設置区分が変わったときは新しいコードになり、successor_school_codes に移行後のコードが入ります
-  - 現存する学校は is_active で判定できます
-  - as_of_date が一覧の基準日（毎年 5 月 1 日）です。is_final が false の間は暫定版で、その年の 12 月ごろに確定版に置き換わります
+    - 学校コードは 13 桁で、学校種（2 桁）・都道府県番号（2 桁）・設置区分（1 桁）・学校番号（7 桁）・検査数字（1 桁）からなります
+    - 一度設定した学校コードは変更せず、廃止しても他の学校に使いません。学校種・都道府県・設置区分が変わったときは新しいコードになり、successor_school_codes に移行後のコードが入ります
+    - 現存する学校は、is_active で判定できます
+    - as_of_date は、一覧の基準日（毎年 5 月 1 日）です。is_final が false の間は暫定版で、その年の 12 月ごろに確定版に置き換わります
+  en: |-
+    The MEXT list of school codes. Each row is one school code, including schools that have been abolished.
+
+    - A school code has 13 digits: school type (2 digits), prefecture number (2 digits), establisher type (1 digit), school number (7 digits), and check digit (1 digit).
+    - Once assigned, a school code is not changed, and it is not reused for another school after abolition. When the school type, prefecture, or establisher type changes, a new code is assigned and successor_school_codes holds the code after the change.
+    - Use is_active to identify schools that currently exist.
+    - as_of_date is the reference date of the list (May 1 of each year). While is_final is false, the list is provisional, and it is replaced by the final version around December of that year.
 primary_key: [school_code]
 sources: [mext_01087]
 columns:
