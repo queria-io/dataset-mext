@@ -1,12 +1,21 @@
 $schema: https://tabledoc.queria.io/schemas/dataset/v1.json
 name: mext
-title: 文部科学省
-description: |-
-  文部科学省が公開するデータです。今は学校コードを収録しています。行政事業レビューのシートが関係する計画・通知等として挙げる文部科学省のサイトの PDF も、ページごとの本文を持ちます。
+title:
+  ja: 文部科学省
+  en: Ministry of Education, Culture, Sports, Science and Technology (MEXT)
+description:
+  ja: |-
+    文部科学省が公開しているデータです。学校コードと、行政事業レビューのシートが関係する計画・通知等として挙げる文部科学省のサイトの PDF（ページごとの本文）を収録しています。
 
-  学校コード（school_codes）は、文部科学省が全国の学校に設定した 13 桁の学校コードと、学校種・都道府県・設置区分・学校名・所在地・郵便番号・設定年月日・廃止年月日の一覧です。幼稚園・幼保連携型認定こども園から小学校・中学校・高等学校・特別支援学校・大学・短期大学・高等専門学校・専修学校・各種学校までを含みます。廃止した学校と、統合・分割の後の学校コードも収録します。毎月、文部科学省が公開している最新の一覧を取得します。
+    学校コード（school_codes）は、文部科学省が全国の学校に設定した 13 桁の学校コードと、学校種・都道府県・設置区分・学校名・所在地・郵便番号・設定年月日・廃止年月日の一覧です。幼稚園・幼保連携型認定こども園から小学校・中学校・高等学校・特別支援学校・大学・短期大学・高等専門学校・専修学校・各種学校までを含みます。廃止した学校と、統合・分割の後の学校コードも収録しています。毎月、文部科学省が公開している最新の一覧を取得します。
 
-  出典：文部科学省 学校コード（文部科学省）（https://www.mext.go.jp/b_menu/toukei/mext_01087.html）を加工して作成
+    出典：文部科学省 学校コード（文部科学省）（https://www.mext.go.jp/b_menu/toukei/mext_01087.html）を加工して作成
+  en: |-
+    Data published by the Ministry of Education, Culture, Sports, Science and Technology. It currently holds school codes. It also holds the text of each page of the PDFs on Ministry of Education, Culture, Sports, Science and Technology websites that the Administrative Project Review sheets list as related plans and notices.
+
+    School codes (school_codes) are a list of the 13-digit school codes that the Ministry of Education, Culture, Sports, Science and Technology assigns to schools nationwide, with the school type, prefecture, establisher type, school name, address, postal code, date of assignment and date of abolition. It covers kindergartens and kindergarten-type certified centers for early childhood education and care, elementary schools, junior high schools, high schools, special needs schools, universities, junior colleges, colleges of technology, specialized training colleges and miscellaneous schools. It also includes abolished schools and the school codes of schools after mergers and splits. Every month, the latest list published by the Ministry of Education, Culture, Sports, Science and Technology is retrieved.
+
+    Source: Created by processing School Codes (Ministry of Education, Culture, Sports, Science and Technology) (https://www.mext.go.jp/b_menu/toukei/mext_01087.html)
 image: cover.png
 topics:
   - 学校コード
