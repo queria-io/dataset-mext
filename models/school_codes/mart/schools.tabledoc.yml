@@ -21,59 +21,125 @@ primary_key: [school_code]
 sources: [mext_01087]
 columns:
   - name: school_code
-    title: 学校コード
-    description: 13 桁。先頭 2 桁が学校種、続く 2 桁が都道府県番号、次の 1 桁が設置区分、末尾 1 桁が検査数字
+    title:
+      ja: 学校コード
+      en: School code
+    description:
+      ja: 13 桁。先頭 2 桁が学校種、続く 2 桁が都道府県番号、次の 1 桁が設置区分、末尾 1 桁が検査数字
+      en: 13 digits. The first 2 digits are the school type, the next 2 are the prefecture number, the next 1 digit is the establisher category, and the last 1 digit is a check digit
   - name: school_type_code
-    title: 学校種コード
-    description: A1=幼稚園、A2=幼保連携型認定こども園、B1=小学校、C1=中学校、C2=義務教育学校、D1=高等学校、D2=中等教育学校、E1=特別支援学校、F1=大学、F2=短期大学、G1=高等専門学校、H1=専修学校、H2=各種学校
+    title:
+      ja: 学校種コード
+      en: School type code
+    description:
+      ja: A1=幼稚園、A2=幼保連携型認定こども園、B1=小学校、C1=中学校、C2=義務教育学校、D1=高等学校、D2=中等教育学校、E1=特別支援学校、F1=大学、F2=短期大学、G1=高等専門学校、H1=専修学校、H2=各種学校
+      en: A1=kindergarten, A2=integrated center for early childhood education and care (kindergarten and nursery cooperation type), B1=elementary school, C1=junior high school, C2=compulsory education school, D1=high school, D2=secondary education school, E1=special needs school, F1=university, F2=junior college, G1=college of technology, H1=specialized training college, H2=miscellaneous school
     dimension: categorical
   - name: school_type_name
-    title: 学校種
+    title:
+      ja: 学校種
+      en: School type
     dimension: categorical
   - name: school_type_label
-    title: 学校種（一覧の略称）
-    description: 一覧に書かれた略称。特別支援学校は 養護・特支聾・特支盲 に分かれる
+    title:
+      ja: 学校種（一覧の略称）
+      en: School type (abbreviation in the list)
+    description:
+      ja: 一覧に書かれた略称。特別支援学校は 養護・特支聾・特支盲 に分かれる
+      en: Abbreviation written in the list. Special needs schools are divided into "養護", "特支聾", and "特支盲" (special needs, for the deaf, and for the blind)
   - name: prefecture_code
-    title: 都道府県コード
-    description: 2 桁（JIS X 0401）。学校コードの都道府県番号
+    title:
+      ja: 都道府県コード
+      en: Prefecture code
+    description:
+      ja: 2 桁（JIS X 0401）。学校コードの都道府県番号
+      en: 2 digits (JIS X 0401). Prefecture number of the school code
     entity: prefecture
   - name: establishment
-    title: 設置区分
-    description: national（国立）・public（公立）・private（私立）
+    title:
+      ja: 設置区分
+      en: Installation category
+    description:
+      ja: national（国立）・public（公立）・private（私立）
+      en: national, public, private
     dimension: categorical
   - name: campus
-    title: 本分校
-    description: main（本校）・branch（分校）・closed（廃止）
+    title:
+      ja: 本分校
+      en: Main or branch school
+    description:
+      ja: main（本校）・branch（分校）・closed（廃止）
+      en: main (main school), branch (branch school), closed (abolished)
     dimension: categorical
   - name: name
-    title: 学校名
+    title:
+      ja: 学校名
+      en: School name
   - name: address
-    title: 学校所在地
+    title:
+      ja: 学校所在地
+      en: School location
   - name: postal_code
-    title: 郵便番号
-    description: 7 桁。一覧の値が 7 桁の数字でない行は NULL
+    title:
+      ja: 郵便番号
+      en: Postal code
+    description:
+      ja: 7 桁。一覧の値が 7 桁の数字でない行は NULL
+      en: 7 digits. NULL for rows where the value in the list is not a 7-digit number
     entity: postal_code
   - name: valid_from
-    title: 属性情報設定年月日
-    description: 学校コードと属性情報を設定した日。制度開始時に設定した学校は 2020-12-22（大学・短期大学・高等専門学校は 2021-01-20）
+    title:
+      ja: 属性情報設定年月日
+      en: Attribute information setting date
+    description:
+      ja: 学校コードと属性情報を設定した日。制度開始時に設定した学校は 2020-12-22（大学・短期大学・高等専門学校は 2021-01-20）
+      en: Date the school code and attribute information were set. For schools set at the start of the system, 2020-12-22 (universities, junior colleges, and colleges of technology 2021-01-20)
   - name: valid_to
-    title: 属性情報廃止年月日
-    description: 学校の廃止や学校コードの変更で、この学校コードを使わなくなった日
+    title:
+      ja: 属性情報廃止年月日
+      en: Attribute information abolition date
+    description:
+      ja: 学校の廃止や学校コードの変更で、この学校コードを使わなくなった日
+      en: Date this school code ceased to be used due to school closure or a change of school code
   - name: is_active
-    title: 現存
-    description: 属性情報廃止年月日が無ければ true
+    title:
+      ja: 現存
+      en: Still existing
+    description:
+      ja: 属性情報廃止年月日が無ければ true
+      en: true if there is no attribute information abolition date
   - name: previous_survey_number
-    title: 旧学校調査番号
-    description: 学校コードを設定する前に学校基本調査などで使っていた番号
+    title:
+      ja: 旧学校調査番号
+      en: Old school survey number
+    description:
+      ja: 学校コードを設定する前に学校基本調査などで使っていた番号
+      en: Number used in the School Basic Survey, etc. before the school code was set
   - name: successor_school_codes
-    title: 移行後の学校コード
-    description: 統合・学校種の変更などで移った先の学校コード。分割・統合で複数になることがある
+    title:
+      ja: 移行後の学校コード
+      en: School code after transition
+    description:
+      ja: 統合・学校種の変更などで移った先の学校コード。分割・統合で複数になることがある
+      en: School code of the destination after consolidation, change of school type, etc. There may be several because of splits or consolidations
   - name: as_of_date
-    title: 基準日
-    description: 学校コード一覧の基準日（毎年 5 月 1 日）
+    title:
+      ja: 基準日
+      en: Reference date
+    description:
+      ja: 学校コード一覧の基準日（毎年 5 月 1 日）
+      en: Reference date of the school code list (May 1 each year)
   - name: is_final
-    title: 確定版
-    description: 一覧が確定版なら true、暫定版なら false
+    title:
+      ja: 確定版
+      en: Final version
+    description:
+      ja: 一覧が確定版なら true、暫定版なら false
+      en: true if the list is the final version, false if a provisional version
   - name: source_sha256
-    title: 元のファイルの SHA-256
-    description: この行を読んだファイルの SHA-256 です。source_files の sha256 に当たります
+    title:
+      ja: 元のファイルの SHA-256
+      en: SHA-256 of the source file
+    description:
+      ja: この行を読んだファイルの SHA-256 です。source_files の sha256 に当たります
+      en: SHA-256 of the file from which this row was read. Corresponds to sha256 in source_files
