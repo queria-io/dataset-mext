@@ -5,7 +5,7 @@
 ファイルの URL は公開のたびに変わるので、ページからリンクを読み取る。
 
 出力:
-- data/school_codes/<基準日>_<provisional|final>_<連番>.csv（取得したまま）
+- data/school_codes/<基準日>_<provisional|final>_<連番>.csv（UTF-8。Shift_JIS で配られたファイルは UTF-8 に直す）
 - data/school_codes/source_file.parquet（取得の記録）
 
 データソース: 文部科学省 学校コード
@@ -46,6 +46,14 @@ def latest_files(page: str) -> tuple[str, list[str]]:
     return label, [SITE + path for path in CSV_LINK.findall(section.group(1))]
 
 
+def read_csv_text(data: bytes) -> str:
+    """CSV の中身を文字列にする。UTF-8 (BOM つき) で公開されるときと Shift_JIS で公開されるときがある。"""
+    try:
+        return data.decode("utf-8-sig")
+    except UnicodeDecodeError:
+        return data.decode("cp932")
+
+
 def download_school_codes() -> None:
     label, urls = latest_files(fetch(PAGE, user_agent=USER_AGENT).decode("utf-8"))
     if not urls:
@@ -58,7 +66,10 @@ def download_school_codes() -> None:
     def one(number: int, url: str) -> dict:
         name = f"{label}_{number}.csv"
         source = fetch_file(url, partial / name, user_agent=USER_AGENT)
-        lines = (partial / name).read_text(encoding="utf-8-sig").splitlines()
+        text = read_csv_text((partial / name).read_bytes())
+        # モデルは UTF-8 で読む。取得の記録の sha256 は配布されたままのファイルのもの
+        (partial / name).write_text(text, encoding="utf-8", newline="")
+        lines = text.splitlines()
         if HEADER not in lines[1]:
             raise SystemExit(f"見出しの行が想定と違う: {url}")
         logger.info("  %s", url)
