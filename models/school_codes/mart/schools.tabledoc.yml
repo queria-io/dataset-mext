@@ -27,6 +27,7 @@ columns:
     description:
       ja: 13 桁。先頭 2 桁が学校種、続く 2 桁が都道府県番号、次の 1 桁が設置区分、末尾 1 桁が検査数字
       en: 13 digits. The first 2 digits are the school type, the next 2 are the prefecture number, the next 1 digit is the establisher category, and the last 1 digit is a check digit
+    entity: jp.school
   - name: school_type_code
     title:
       ja: 学校種コード
