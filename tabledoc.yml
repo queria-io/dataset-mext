@@ -14,19 +14,34 @@ description:
     Source: Created by processing School Codes (Ministry of Education, Culture, Sports, Science and Technology) (https://www.mext.go.jp/b_menu/toukei/mext_01087.html)
 image: cover.png
 topics:
-  - 学校コード
-  - 学校
-  - 小学校
-  - 中学校
-  - 高等学校
-  - 大学
-  - 幼稚園
-  - 認定こども園
-  - 専修学校
-  - 文部科学省
-  - 文科省
-  - 行政事業レビュー
-  - 計画・通知等
+  ja:
+    - 学校コード
+    - 学校
+    - 小学校
+    - 中学校
+    - 高等学校
+    - 大学
+    - 幼稚園
+    - 認定こども園
+    - 専修学校
+    - 文部科学省
+    - 文科省
+    - 行政事業レビュー
+    - 計画・通知等
+  en:
+    - school codes
+    - schools
+    - elementary schools
+    - junior high schools
+    - high schools
+    - universities
+    - kindergartens
+    - certified centers for early childhood education and care
+    - specialized training colleges
+    - Ministry of Education, Culture, Sports, Science and Technology
+    - MEXT
+    - administrative project review
+    - plans and notices
 language: ja
 licenses:
   - JP-PDL-1.0
