@@ -1,0 +1,91 @@
+{
+  "name": "mext",
+  "title": {
+    "ja": "文部科学省",
+    "en": "Ministry of Education, Culture, Sports, Science and Technology (MEXT)"
+  },
+  "description": {
+    "ja": "文部科学省が公開しているデータです。全国の学校の 13 桁の学校コードと学校名・所在地などの一覧（廃止した学校を含む）と、行政事業レビューのシートが挙げる文部科学省のサイトの PDF のページごとの本文を収録しています。毎月、最新の一覧を取得します。\n\n出典：文部科学省 学校コード（文部科学省）（https://www.mext.go.jp/b_menu/toukei/mext_01087.html）を加工して作成",
+    "en": "Data published by the Ministry of Education, Culture, Sports, Science and Technology: the list of 13-digit school codes with school names and addresses for schools nationwide (including closed schools), and the text of each page of the ministry's PDFs cited by the Administrative Project Review sheets. The latest list is retrieved every month.\n\nSource: Created by processing School Codes (Ministry of Education, Culture, Sports, Science and Technology) (https://www.mext.go.jp/b_menu/toukei/mext_01087.html)"
+  },
+  "image": "cover.png",
+  "topics": {
+    "ja": [
+      "学校コード",
+      "学校",
+      "小学校",
+      "中学校",
+      "高等学校",
+      "大学",
+      "幼稚園",
+      "認定こども園",
+      "専修学校",
+      "文部科学省",
+      "文科省",
+      "行政事業レビュー",
+      "計画・通知等"
+    ],
+    "en": [
+      "school codes",
+      "schools",
+      "elementary schools",
+      "junior high schools",
+      "high schools",
+      "universities",
+      "kindergartens",
+      "certified centers for early childhood education and care",
+      "specialized training colleges",
+      "Ministry of Education, Culture, Sports, Science and Technology",
+      "MEXT",
+      "administrative project review",
+      "plans and notices"
+    ]
+  },
+  "language": "ja",
+  "licenses": [
+    "JP-PDL-1.0"
+  ],
+  "sources": [
+    {
+      "id": "white_papers",
+      "title": "文部科学省の白書",
+      "url": "https://www.mext.go.jp/b_menu/hakusho/html/kagaku.htm"
+    },
+    {
+      "id": "rssystem",
+      "title": "行政事業レビュー見える化サイト（行政改革推進本部事務局）",
+      "url": "https://rssystem.go.jp"
+    },
+    {
+      "id": "mext_01087",
+      "title": "文部科学省 学校コード",
+      "url": "https://www.mext.go.jp/b_menu/toukei/mext_01087.html"
+    },
+    {
+      "id": "20210128-mxt_chousa01-000011635_01",
+      "title": "学校コードの取り扱いについて",
+      "url": "https://www.mext.go.jp/content/20210128-mxt_chousa01-000011635_01.pdf"
+    }
+  ],
+  "contributors": [
+    {
+      "id": "mext",
+      "title": "文部科学省",
+      "url": "https://www.mext.go.jp/",
+      "roles": [
+        "rightsHolder"
+      ]
+    }
+  ],
+  "spatial_coverage": [
+    "JP"
+  ],
+  "update_frequency": "monthly",
+  "$schema": "https://fdl.queria.io/schemas/dataset/v1.json",
+  "fdl:id": "01a2b0d1-4553-70e5-ae12-dadf3e928021",
+  "repository": "https://github.com/queria-io/dataset-mext",
+  "fdl:dbt": {
+    "manifest": "target/manifest.json",
+    "sql": true
+  }
+}
