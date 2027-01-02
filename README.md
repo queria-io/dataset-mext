@@ -54,14 +54,32 @@ GROUP BY ALL
 ORDER BY ALL;
 ```
 
-廃止した学校から移行後の学校を引く:
+学校コードから廃止日と移行先の一覧を取得します。Python の queria パッケージを使う例です。
+
+```python
+import queria
+
+with queria.connect() as conn:
+    rows = conn.sql("""
+        SELECT school_code, name, valid_to, successor_school_codes
+        FROM mext.school_codes.schools
+        WHERE school_code = 'B101222900050'
+    """).fetchall()
+```
+
+該当なしは 0 行です。2026 年 5 月 1 日の確定版では、このコードで 1 行が返り、移行先は 2 校です。移行先ごとに名前と廃止日も確認するには、次の SQL を使います。左外部結合により、移行先の指定がない場合や指定先が一覧にない場合も元の学校を残します。
 
 ```sql
-SELECT s.school_code, s.name, s.valid_to, t.school_code AS successor_code, t.name AS successor_name
-FROM mext.school_codes.schools AS s, unnest(s.successor_school_codes) AS u(code)
-JOIN mext.school_codes.schools AS t ON t.school_code = u.code
-WHERE s.name LIKE '%布部%';
+SELECT s.school_code, s.name, s.valid_to, u.code AS successor_code,
+       t.name AS successor_name, t.is_active AS successor_active, t.valid_to AS successor_valid_to
+FROM mext.school_codes.schools AS s
+LEFT JOIN LATERAL unnest(s.successor_school_codes) AS u(code) ON true
+LEFT JOIN mext.school_codes.schools AS t ON t.school_code = u.code
+WHERE s.school_code = 'B101222900050'
+ORDER BY u.code;
 ```
+
+移行先が複数ある場合はすべての候補を確認してください。移行先が自校と同じ場合や、廃止日がない学校にも移行先が指定されている場合があります。移行先の有無だけで廃止を判断したり、先頭のコードに自動で置き換えたりしないでください。
 
 ## 収録範囲の注意
 
